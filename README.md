@@ -26,11 +26,35 @@ Return 0
 ## Program:
 
 ```
-
+#include<stdio.h>
+struct person{
+    int x;
+    char y[20];
+};
+int main()
+{
+   struct person p;
+   printf("Enter age: ");
+   scanf("%d",&p.x);
+   printf("Enter Name: ");
+   scanf("%s",p.y);
+   printf("Age:%d\n",p.x);
+   printf("Name:%s\n",p.y);
+   
+   if(p.x>6)
+   {
+       printf("eligibility:yes");
+   }
+   else
+   {
+       printf("eligibility:no");
+   }
+}
 ```
 
 ## Output:
 
+<img width="918" height="227" alt="image" src="https://github.com/user-attachments/assets/e0503eb2-453b-4df9-8645-5b92174a4dc7" />
 
 ## Result:
 
@@ -60,11 +84,30 @@ Return 0
 
 ## Program:
 ```
+#include<stdio.h>
 
+struct numbers {
+    int a;
+    int b;
+};
+
+int add(struct numbers n) {
+    return n.a + n.b;
+}
+
+int main() {
+    struct numbers num;
+    int sum;
+    scanf("%d %d", &num.a, &num.b);
+    sum = add(num);
+    printf("%d", sum);
+    return 0;
+}
 ```
 
 ## Output:
 
+<img width="775" height="342" alt="image" src="https://github.com/user-attachments/assets/a34c1442-a604-4236-abe8-72a80efe9d25" />
 
 ## Result:
 
@@ -104,9 +147,21 @@ Return 0 to indicate successful program execution.
 
 ## Program:
 ```
-
+#include <stdio.h>
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    FILE *file=fopen(fn,"w");
+    printf("%s File Created Successfully\n",fn);
+    printf("%s File Opened\n",fn);
+    fclose(file);
+    printf("%s File Closed\n",fn);
+}
 ```
 ## Output:
+
+<img width="1057" height="417" alt="image" src="https://github.com/user-attachments/assets/f040b0cb-4ea6-413a-9577-31d0b8960dff" />
 
 
 ## Result:
@@ -145,9 +200,30 @@ Return 0 to indicate successful program execution.
 
 ## Program:
 ```
+#include <stdio.h>
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    
+    FILE *file=fopen(fn,"w");
+    printf("%s Opened\n",fn);
+    
+    int n;
+    char wd[100];
+    scanf("%d",&n);
+    for(int i=0;i<n;i++)
+    {
+        scanf("%s",wd);
+        fputs(wd,file);
+    }
+    printf("Data added Successfully");
+}
 ```
 
 ## Output:
+
+<img width="1057" height="402" alt="image" src="https://github.com/user-attachments/assets/c472a5a2-94d2-4923-8188-6d6d3df32c99" />
 
 
 ## Result: 
@@ -192,11 +268,41 @@ The aim of this program is to dynamically allocate memory to store information a
 ## Program:
 
 ```
-
+#include <stdio.h>
+#include <stdlib.h>
+struct Subject
+{
+    char name[20];
+    int marks;
+};
+int main()
+{
+    int i,n;
+    scanf("%d",&n);
+    struct Subject *s = (struct Subject *)malloc(n*sizeof(struct Subject));
+    if(s==NULL)
+    {
+        printf("Memory Alocation Failed\n");
+        return 1;
+    }
+    for(i=0;i<n;i++)
+    {
+        scanf("%s %d",s[i].name,&s[i].marks);
+    }
+    for(i=0;i<n;i++)
+    {
+        printf("%s  %d\n",s[i].name,s[i].marks);
+    }
+    
+    free (s);
+    
+    return 0;
+}
 ```
 
 ## Output:
 
+<img width="792" height="214" alt="image" src="https://github.com/user-attachments/assets/b71920cc-0e0f-4495-9143-60a9cec2f3ed" />
 
 
 ## Result: 
